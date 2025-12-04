@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Вход – АИС бронирования</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="my-bookings.html">Мои брони</a>
+        <a href="admin.html">Админ</a>
+        <a href="login.html">Вход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <h1 class="page-title">Вход в систему</h1>
+
+    <section class="card">
+      <form>
+        <div class="form-row">
+          <label for="phone">Телефон</label>
+          <input id="phone" type="tel" placeholder="+375 (__) ___-__-__">
+        </div>
+
+        <div class="form-row">
+          <label for="password">Пароль</label>
+          <input id="password" type="password">
+        </div>
+
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">Войти</button>
+        </div>
+
+        <p class="text-muted mt-1">
+          Здесь предполагается переход к сценарию авторизации клиента или администратора.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      © 2025 АИС «Бронирование боулинга и бильярда»
+    </div>
+  </footer>
+</div>
+</body>
+</html>

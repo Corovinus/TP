@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Админ – АИС бронирования</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="my-bookings.html">Мои брони</a>
+        <a href="admin.html">Админ</a>
+        <a href="login.html">Вход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <h1 class="page-title">Панель администратора</h1>
+
+    <div class="grid-two-cols">
+      <section class="card">
+        <h2>Поиск клиента</h2>
+        <form>
+          <div class="form-row">
+            <label for="admin-phone">Телефон</label>
+            <input id="admin-phone" type="tel" placeholder="+375 (__) ___-__-__">
+          </div>
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary">Найти</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Список клиентов</h2>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label>Сортировка</label>
+            <div>
+              <button type="button" class="btn btn-small">По имени</button>
+              <button type="button" class="btn btn-small">По VIP</button>
+            </div>
+          </div>
+        </div>
+
+        <ul class="list">
+          <li class="list-item">
+            <div><strong>Иван Иванов</strong>, +375 29 000-00-00, VIP</div>
+            <div class="mt-1">
+              <button type="button" class="btn btn-small btn-outline">Снять VIP</button>
+              <button type="button" class="btn btn-small btn-danger">Удалить</button>
+            </div>
+          </li>
+          <li class="list-item">
+            <div><strong>Мария Петрова</strong>, +375 29 111-11-11</div>
+            <div class="mt-1">
+              <button type="button" class="btn btn-small btn-primary">Назначить VIP</button>
+              <button type="button" class="btn btn-small btn-danger">Удалить</button>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      © 2025 АИС «Бронирование боулинга и бильярда»
+    </div>
+  </footer>
+</div>
+</body>
+</html>

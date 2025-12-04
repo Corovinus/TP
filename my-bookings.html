@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мои брони – АИС бронирования</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <nav class="main-nav">
+        <a href="index.html">Главная</a>
+        <a href="booking.html">Бронирование</a>
+        <a href="my-bookings.html">Мои брони</a>
+        <a href="admin.html">Админ</a>
+        <a href="login.html">Вход</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <h1 class="page-title">Мои брони</h1>
+
+    <section class="card">
+      <form class="toolbar">
+        <div class="toolbar-group">
+          <label for="search-date">Дата</label>
+          <input id="search-date" type="date">
+        </div>
+        <div class="toolbar-group">
+          <label for="search-status">Статус</label>
+          <select id="search-status">
+            <option value="all">Все</option>
+            <option value="active">Активные</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button type="submit" class="btn btn-primary">Поиск</button>
+        </div>
+      </form>
+
+      <ul class="list">
+        <li class="list-item">
+          <div><strong>Бронь №1234</strong></div>
+          <div>20.03 18:00–19:00, ул. Спортивная, 1, дорожка №5</div>
+          <div>4 человека, столик и напитки</div>
+          <div class="mt-1">
+            <button type="button" class="btn btn-small btn-danger">Отменить бронь</button>
+          </div>
+        </li>
+        <li class="list-item">
+          <div><strong>Бронь №1200</strong></div>
+          <div>19.03 19:00–20:00, пр. Победителей, 10, стол №3</div>
+          <div class="text-muted mt-1">Статус: отменена</div>
+        </li>
+      </ul>
+
+      <button type="button" class="btn btn-outline mt-2">
+        Загрузить ещё
+      </button>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-inner">
+      © 2025 АИС «Бронирование боулинга и бильярда»
+    </div>
+  </footer>
+</div>
+</body>
+</html>
