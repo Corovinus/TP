@@ -1,262 +1,78 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background-color: #f3f4f6;
-  color: #111827;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-body {
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-}
-
-.page {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Header / Footer */
-
-.page-header {
-  background-color: #111827;
-  color: #f9fafb;
-  padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid #1f2937;
-}
-
-.header-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-weight: 600;
-}
-
-.main-nav {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.main-nav a {
-  font-size: 0.9rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-}
-
-.main-nav a:hover {
-  background-color: #1f2937;
-}
-
-.page-footer {
-  background-color: #111827;
-  color: #9ca3af;
-  padding: 0.75rem 1.5rem;
-  margin-top: auto;
-}
-
-.footer-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  font-size: 0.8rem;
-}
-
-/* Main */
-
-.page-main {
-  max-width: 1100px;
-  width: 100%;
-  padding: 1.5rem;
-  margin: 0 auto;
-}
-
-.page-title {
-  margin: 0 0 1rem;
-  font-size: 1.4rem;
-}
-
-/* Карточки и блоки */
-
-.card {
-  background-color: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1rem;
-}
-
-.grid-two-cols {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.25rem;
-}
-
-@media (max-width: 900px) {
-  .grid-two-cols {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-main {
-    padding: 1rem;
-  }
-}
-
-/* Формы */
-
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.form-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-}
-
-.form-row-inline {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-label {
-  font-weight: 500;
-}
-
-input[type="text"],
-input[type="tel"],
-input[type="password"],
-input[type="date"],
-input[type="time"],
-input[type="number"],
-select {
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
-  padding: 0.35rem 0.5rem;
-  font-size: 0.9rem;
-}
-
-input[type="number"] {
-  max-width: 120px;
-}
-
-fieldset {
-  border-radius: 6px;
-  border: 1px solid #d1d5db;
-  padding: 0.5rem 0.75rem;
-}
-
-legend {
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.checkbox-row {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.9rem;
-}
-
-/* Кнопки */
-
-.btn {
-  border-radius: 6px;
-  border: 1px solid transparent;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.9rem;
-  cursor: pointer;
-  background-color: #e5e7eb;
-}
-
-.btn-primary {
-  background-color: #2563eb;
-  color: #ffffff;
-}
-
-.btn-outline {
-  background-color: #ffffff;
-  border-color: #d1d5db;
-}
-
-.btn-danger {
-  background-color: #dc2626;
-  color: #ffffff;
-}
-
-.btn-small {
-  font-size: 0.8rem;
-  padding: 0.25rem 0.6rem;
-}
-
-/* Списки */
-
-.list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.list-item {
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  border: 1px solid #e5e7eb;
-  margin-bottom: 0.5rem;
-  font-size: 0.9rem;
-}
-
-/* Toolbar */
-
-.toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: flex-end;
-  margin-bottom: 0.75rem;
-}
-
-.toolbar-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-/* Простые утилиты */
-
-.text-muted {
-  color: #6b7280;
-  font-size: 0.85rem;
-}
-
-.text-center {
-  text-align: center;
-}
-
-.mt-1 {
-  margin-top: 0.25rem;
-}
-
-.mt-2 {
-  margin-top: 0.5rem;
-}
+*,*::before,*::after{box-sizing:border-box}
+:root{--bg:#f3f4f6;--card:#fff;--text:#111827;--muted:#6b7280;--b:#e5e7eb;--b2:#d1d5db;--brand:#2563eb;--danger:#dc2626;--dark:#111827}
+html,body{margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit;text-decoration:none}
+.page{min-height:100vh;display:flex;flex-direction:column}
+.page-header{background:var(--dark);color:#f9fafb;padding:.75rem 1.25rem;border-bottom:1px solid #1f2937}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.brand{display:flex;flex-direction:column;gap:.2rem}
+.logo{font-weight:650}
+.sublogo{font-size:.8rem;color:#cbd5e1}
+.main-nav{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.main-nav a{font-size:.9rem;padding:.35rem .7rem;border-radius:999px}
+.main-nav a:hover{background:#1f2937}
+.user-pill{display:flex;align-items:center;gap:.5rem;background:#1f2937;border:1px solid #334155;padding:.35rem .6rem;border-radius:999px;font-size:.85rem}
+.user-pill .role{color:#cbd5e1;font-size:.8rem}
+.page-main{max-width:1200px;width:100%;margin:0 auto;padding:1.25rem}
+.page-footer{background:var(--dark);color:#9ca3af;padding:.75rem 1.25rem;margin-top:auto}
+.footer-inner{max-width:1200px;margin:0 auto;font-size:.8rem}
+.page-title{margin:0 0 .75rem;font-size:1.5rem}
+.lead{color:var(--muted);margin:.25rem 0 1rem}
+.card{background:var(--card);border:1px solid var(--b);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem}
+.card h2{margin:0 0 .5rem;font-size:1.1rem}
+hr.sep{border:none;border-top:1px solid var(--b);margin:.75rem 0}
+.grid-2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+@media (max-width:980px){.grid-2{grid-template-columns:1fr}.grid-3{grid-template-columns:1fr}.page-main{padding:1rem}}
+.text-muted{color:var(--muted);font-size:.9rem}
+.badge{display:inline-flex;align-items:center;gap:.3rem;border:1px solid var(--b2);padding:.2rem .55rem;border-radius:999px;font-size:.8rem;background:#fff}
+.badge.success{border-color:#86efac}
+.badge.warn{border-color:#fca5a5}
+.badge.dark{border-color:#334155;background:#0b1220;color:#e5e7eb}
+.btn{appearance:none;border:1px solid transparent;background:#e5e7eb;padding:.45rem .85rem;border-radius:10px;cursor:pointer;font-size:.9rem}
+.btn:hover{filter:brightness(.98)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-outline{background:#fff;border-color:var(--b2)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-small{font-size:.82rem;padding:.32rem .65rem;border-radius:9px}
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.toolbar .group{display:flex;flex-direction:column;gap:.25rem;min-width:170px}
+.toolbar .group.wide{min-width:240px}
+label{font-weight:550;font-size:.9rem}
+input[type="text"],input[type="tel"],input[type="password"],input[type="date"],select,textarea,input[type="number"]{border:1px solid var(--b2);border-radius:10px;padding:.45rem .6rem;font-size:.9rem;background:#fff}
+textarea{resize:vertical;min-height:70px}
+input[type="number"]{max-width:140px}
+fieldset{border:1px solid var(--b2);border-radius:12px;padding:.6rem .8rem}
+legend{font-size:.9rem;font-weight:600;padding:0 .25rem}
+.checkrow{display:flex;align-items:center;gap:.45rem;margin:.25rem 0;font-size:.9rem}
+.hint{color:var(--muted);font-size:.85rem;margin-top:.25rem}
+.notice{border:1px dashed var(--b2);border-radius:12px;padding:.75rem .85rem;background:#fff}
+.list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+.booking-card{border:1px solid var(--b);border-radius:14px;background:#fff;padding:.85rem .95rem;display:flex;gap:.9rem;align-items:flex-start;justify-content:space-between}
+.booking-main{display:flex;flex-direction:column;gap:.25rem}
+.booking-title{font-weight:650}
+.booking-meta{display:flex;flex-wrap:wrap;gap:.45rem}
+.booking-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;justify-content:flex-end}
+.kv{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.25rem}
+.kv span{color:var(--muted);font-size:.88rem}
+.calendar{display:flex;flex-direction:column;gap:.6rem}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+.cal-cell{border:1px solid var(--b);background:#fff;border-radius:12px;min-height:74px;padding:.45rem .5rem;display:flex;flex-direction:column;gap:.25rem}
+.cal-cell.muted{opacity:.55}
+.cal-cell .day{font-weight:650;font-size:.9rem;display:flex;justify-content:space-between;align-items:center}
+.dotrow{display:flex;flex-wrap:wrap;gap:.25rem}
+.dot{width:8px;height:8px;border-radius:999px;background:#9ca3af}
+.dot.bowling{background:#2563eb}
+.dot.billiards{background:#059669}
+.cal-cell button{all:unset;cursor:pointer}
+.cal-cell.selected{outline:2px solid rgba(37,99,235,.35);border-color:#93c5fd}
+.cal-legend{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+.legend-item{display:flex;gap:.35rem;align-items:center}
+.tablelike{display:grid;grid-template-columns:1.2fr 1fr 1fr .8fr .8fr;border:1px solid var(--b);border-radius:14px;overflow:hidden}
+.trow{display:contents}
+.tcell{padding:.65rem .75rem;border-bottom:1px solid var(--b);background:#fff;font-size:.9rem}
+.thead .tcell{background:#f8fafc;font-weight:650}
+.trow:last-child .tcell{border-bottom:none}
+.tcell.actions{display:flex;gap:.4rem;justify-content:flex-end}
+.hidden{display:none!important}

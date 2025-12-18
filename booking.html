@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Бронирование – АИС бронирования</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="page">
   <header class="page-header">
     <div class="header-inner">
-      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <div class="brand">
+        <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+        <div class="sublogo">Лабораторные 5–7 • SPA + JS + LocalStorage</div>
+      </div>
       <nav class="main-nav">
         <a href="index.html">Главная</a>
         <a href="booking.html">Бронирование</a>
@@ -17,118 +20,116 @@
         <a href="admin.html">Админ</a>
         <a href="login.html">Вход</a>
       </nav>
+      <div id="userPill" class="user-pill">
+        <span id="userPillName">Гость</span>
+        <span id="userPillRole" class="role"></span>
+        <button id="headerLogoutBtn" class="btn btn-small btn-outline" type="button">Выйти</button>
+      </div>
     </div>
   </header>
 
   <main class="page-main">
-    <h1 class="page-title">Создание брони</h1>
+    <h1 class="page-title">Бронирование</h1>
+    <p class="lead">Выбор зала и дорожки/стола. Время только по часам. Занятые ресурсы нельзя выбрать.</p>
 
-    <div class="grid-two-cols">
+    <section id="bookingAuthNotice" class="card hidden">
+      <div class="notice">
+        <div class="badge warn">Требуется вход</div>
+        <p class="lead" style="margin:.4rem 0 0;">
+          Для создания брони нужно войти: <a href="login.html" style="text-decoration:underline;">Вход</a>.
+        </p>
+      </div>
+    </section>
+
+    <div class="grid-2">
       <section class="card">
-        <form>
-          <div class="form-row">
-            <label for="game-type">Вид игры</label>
-            <select id="game-type">
-              <option value="">Выберите</option>
-              <option value="bowling">Боулинг</option>
-              <option value="billiards">Бильярд</option>
-            </select>
-          </div>
-
-          <div class="form-row">
-            <label for="hall">Зал</label>
-            <select id="hall">
-              <option value="">Выберите</option>
-              <option value="hall1">ул. Спортивная, 1</option>
-              <option value="hall2">пр. Победителей, 10</option>
-            </select>
-          </div>
-
-          <div class="form-row form-row-inline">
-            <div>
-              <label for="date">Дата</label>
-              <input id="date" type="date">
+        <h2>Создать бронь</h2>
+        <form id="createBookingForm">
+          <div class="toolbar">
+            <div class="group">
+              <label for="gameTypeSel">Вид игры</label>
+              <select id="gameTypeSel" required>
+                <option value="bowling">Боулинг</option>
+                <option value="billiards">Бильярд</option>
+              </select>
             </div>
-            <div>
-              <label for="time">Время начала</label>
-              <input id="time" type="time">
+            <div class="group wide">
+              <label for="hallSel">Зал</label>
+              <select id="hallSel" required></select>
+            </div>
+            <div class="group wide">
+              <label for="resourceSel">Дорожка/стол</label>
+              <select id="resourceSel" required></select>
+              <div id="resourceHint" class="hint"></div>
             </div>
           </div>
 
-          <div class="form-row">
-            <label for="people">Количество человек</label>
-            <input id="people" type="number" min="1" max="10" value="4">
+          <div class="toolbar">
+            <div class="group">
+              <label for="dateSel">Дата</label>
+              <input id="dateSel" type="date" required />
+            </div>
+            <div class="group">
+              <label for="hourSel">Время начала</label>
+              <select id="hourSel" required></select>
+              <div class="hint">Только кратно часу (минуты = 00).</div>
+            </div>
+            <div class="group">
+              <label for="durationSel">Длительность</label>
+              <select id="durationSel" required>
+                <option value="60">1 час</option>
+                <option value="120">2 часа</option>
+                <option value="180">3 часа</option>
+              </select>
+            </div>
+            <div class="group">
+              <label for="peopleSel">Кол-во человек</label>
+              <input id="peopleSel" type="number" min="1" max="10" value="2" required />
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="group wide">
+              <label for="descSel">Описание</label>
+              <textarea id="descSel" maxlength="199" required placeholder="Например: вечер боулинга с друзьями"></textarea>
+            </div>
           </div>
 
           <fieldset>
-            <legend>Дополнительные опции</legend>
-            <div class="checkbox-row">
-              <input id="table" type="checkbox">
-              <label for="table">Заказать столик</label>
-            </div>
-            <div class="checkbox-row">
-              <input id="drinks" type="checkbox">
-              <label for="drinks">Заказать напитки</label>
-            </div>
+            <legend>Опции</legend>
+            <div class="checkrow"><input id="optTable" type="checkbox" /><label for="optTable">Заказать столик</label></div>
+            <div class="checkrow"><input id="optDrinks" type="checkbox" /><label for="optDrinks">Заказать напитки</label></div>
           </fieldset>
 
-          <div class="checkbox-row">
-            <input id="vip-flag" type="checkbox">
-            <label for="vip-flag">Клиент VIP</label>
-          </div>
-
-          <div class="form-row">
-            <button type="submit" class="btn btn-primary">Создать бронь</button>
-            <button type="reset" class="btn btn-outline">Очистить</button>
+          <div class="toolbar" style="margin-top:.8rem;">
+            <div class="group"><button class="btn btn-primary" type="submit">Создать</button></div>
+            <div class="group"><button class="btn btn-outline" type="reset">Очистить</button></div>
+            <div class="group"><span id="createMsg" class="text-muted"></span></div>
           </div>
         </form>
+
+        <div class="hint" style="margin-top:.6rem;">
+          Ограничение: начало брони доступно не ранее чем через <b>1 час</b> от текущего времени.
+        </div>
       </section>
 
       <section class="card">
-        <h2>Доступные слоты</h2>
-
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <label for="filter-game">Фильтр по виду игры</label>
-            <select id="filter-game">
-              <option value="all">Все</option>
-              <option value="bowling">Боулинг</option>
-              <option value="billiards">Бильярд</option>
-            </select>
-          </div>
-          <div class="toolbar-group">
-            <label>Сортировка по времени</label>
-            <div>
-              <button type="button" class="btn btn-small">По возрастанию</button>
-              <button type="button" class="btn btn-small">По убыванию</button>
-            </div>
-          </div>
+        <h2>Доступность</h2>
+        <div class="notice">
+          <div class="badge">Проверка</div>
+          <p class="lead" style="margin:.4rem 0 0;">
+            Список дорожек/столов автоматически фильтруется: занятые ресурсы убираются с учетом пересечения интервалов времени и длительности.
+          </p>
         </div>
-
-        <ul class="list">
-          <li class="list-item">
-            20.03 18:00–19:00, ул. Спортивная, 1, дорожка №5
-          </li>
-          <li class="list-item">
-            20.03 19:00–20:00, пр. Победителей, 10, стол №3
-          </li>
-          <li class="list-item text-muted">
-            20.03 18:00–19:00, ул. Спортивная, 1, дорожка №2 (занято)
-          </li>
-        </ul>
-
-        <button type="button" class="btn btn-outline">
-          Показать ещё
-        </button>
+        <hr class="sep" />
+        <div id="availabilityBox" class="text-muted"></div>
       </section>
     </div>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-inner">
-      © 2025 АИС «Бронирование боулинга и бильярда»
-    </div>
-  </footer>
+  <footer class="page-footer"><div class="footer-inner">© 2025</div></footer>
 </div>
+
+<script src="script.js"></script>
 </body>
 </html>

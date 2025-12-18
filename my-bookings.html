@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <title>Мои брони – АИС бронирования</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <title>Брони – АИС бронирования</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="page">
   <header class="page-header">
     <div class="header-inner">
-      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <div class="brand">
+        <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+        <div class="sublogo">Лабораторные 5–7 • SPA + JS + LocalStorage</div>
+      </div>
       <nav class="main-nav">
         <a href="index.html">Главная</a>
         <a href="booking.html">Бронирование</a>
@@ -17,48 +20,140 @@
         <a href="admin.html">Админ</a>
         <a href="login.html">Вход</a>
       </nav>
+      <div id="userPill" class="user-pill">
+        <span id="userPillName">Гость</span>
+        <span id="userPillRole" class="role"></span>
+        <button id="headerLogoutBtn" class="btn btn-small btn-outline" type="button">Выйти</button>
+      </div>
     </div>
   </header>
 
   <main class="page-main">
-    <h1 class="page-title">Мои брони</h1>
+    <h1 id="bookingsTitle" class="page-title">Мои брони</h1>
+    <p id="bookingsLead" class="lead"></p>
 
-    <p id="currentUser" class="text-muted mt-1"></p>
+    <section id="noAuthBox" class="card hidden">
+      <div class="notice">
+        <div class="badge warn">Нет доступа</div>
+        <p class="lead" style="margin:.4rem 0 0;">
+          Без авторизации список не показывается. Перейдите на <a href="login.html" style="text-decoration:underline;">Вход</a>.
+        </p>
+      </div>
+    </section>
 
-    <section class="card">
-      <form class="toolbar">
-        <div class="toolbar-group">
-          <label for="search-date">Дата</label>
-          <input id="search-date" type="date">
+    <div id="bookingsApp" class="grid-2">
+      <section class="card">
+        <h2>Календарь занятости</h2>
+        <div class="calendar">
+          <div class="calendar-head">
+            <button id="calPrev" class="btn btn-outline btn-small" type="button">◀</button>
+            <div>
+              <strong id="calMonthLabel"></strong>
+              <div class="text-muted" style="font-size:.85rem;">Клик по дню — фильтр по дате</div>
+            </div>
+            <button id="calNext" class="btn btn-outline btn-small" type="button">▶</button>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <div class="cal-legend">
+            <div class="legend-item"><span class="dot bowling"></span> боулинг</div>
+            <div class="legend-item"><span class="dot billiards"></span> бильярд</div>
+            <div class="legend-item"><span class="dot"></span> есть брони</div>
+          </div>
+
+          <button id="clearDateFilterBtn" class="btn btn-outline btn-small" type="button">Сбросить фильтр по дате</button>
         </div>
-        <div class="toolbar-group">
-          <label for="search-status">Статус</label>
-          <select id="search-status">
-            <option value="all">Все</option>
-            <option value="active">Активные</option>
-            <option value="cancelled">Отменённые</option>
-          </select>
+      </section>
+
+      <section class="card">
+        <h2>Список броней</h2>
+
+        <form id="filterForm" class="toolbar">
+          <div class="group">
+            <label for="statusFilter">Статус</label>
+            <select id="statusFilter">
+              <option value="all">Все</option>
+              <option value="active">Активные</option>
+              <option value="cancelled">Отменённые</option>
+            </select>
+          </div>
+
+          <div class="group">
+            <label for="gameFilter">Игра</label>
+            <select id="gameFilter">
+              <option value="all">Все</option>
+              <option value="bowling">Боулинг</option>
+              <option value="billiards">Бильярд</option>
+            </select>
+          </div>
+
+          <div class="group wide">
+            <label for="hallFilter">Зал</label>
+            <select id="hallFilter"><option value="all">Все</option></select>
+          </div>
+
+          <div class="group"><button class="btn btn-primary" type="submit">Применить</button></div>
+          <div class="group"><button id="newBookingBtn" class="btn btn-outline" type="button">Новая бронь</button></div>
+        </form>
+
+        <div id="bookingsListBox"></div>
+        <button id="loadMoreBtn" class="btn btn-outline" type="button">Загрузить ещё</button>
+      </section>
+    </div>
+
+    <section id="editorSection" class="card hidden">
+      <h2 id="editorTitle">Редактирование</h2>
+      <form id="editForm">
+        <input id="editId" type="hidden" />
+
+        <div class="toolbar">
+          <div class="group wide">
+            <label for="editDescription">Описание</label>
+            <textarea id="editDescription" maxlength="199" required></textarea>
+          </div>
         </div>
-        <div class="toolbar-group">
-          <button type="submit" class="btn btn-primary">Поиск</button>
+
+        <div class="toolbar">
+          <div class="group">
+            <label for="editStatus">Статус</label>
+            <select id="editStatus">
+              <option value="active">Активная</option>
+              <option value="cancelled">Отменённая</option>
+            </select>
+          </div>
+
+          <div class="group">
+            <label for="editPeople">Кол-во человек</label>
+            <input id="editPeople" type="number" min="1" max="10" required />
+          </div>
+
+          <div class="group">
+            <label for="editDuration">Длительность</label>
+            <select id="editDuration" required>
+              <option value="60">1 час</option>
+              <option value="120">2 часа</option>
+              <option value="180">3 часа</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Опции</legend>
+          <div class="checkrow"><input id="editHasTable" type="checkbox" /><label for="editHasTable">Столик</label></div>
+          <div class="checkrow"><input id="editHasDrinks" type="checkbox" /><label for="editHasDrinks">Напитки</label></div>
+        </fieldset>
+
+        <div class="toolbar" style="margin-top:.8rem;">
+          <div class="group"><button class="btn btn-primary" type="submit">Сохранить</button></div>
+          <div class="group"><button id="cancelEditBtn" class="btn btn-outline" type="button">Отмена</button></div>
+          <div class="group"><span id="editMsg" class="text-muted"></span></div>
         </div>
       </form>
-
-      <ul id="bookingsList" class="list">
-        <!-- Заполняется через JavaScript -->
-      </ul>
-
-      <button type="button" class="btn btn-outline mt-2">
-        Загрузить ещё
-      </button>
     </section>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-inner">
-      © 2025 АИС «Бронирование боулинга и бильярда»
-    </div>
-  </footer>
+  <footer class="page-footer"><div class="footer-inner">© 2025</div></footer>
 </div>
 
 <script src="script.js"></script>

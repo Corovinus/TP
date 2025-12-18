@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Вход – АИС бронирования</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="page">
   <header class="page-header">
     <div class="header-inner">
-      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <div class="brand">
+        <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+        <div class="sublogo">Лабораторные 5–7 • SPA + JS + LocalStorage</div>
+      </div>
       <nav class="main-nav">
         <a href="index.html">Главная</a>
         <a href="booking.html">Бронирование</a>
@@ -17,40 +20,50 @@
         <a href="admin.html">Админ</a>
         <a href="login.html">Вход</a>
       </nav>
+      <div id="userPill" class="user-pill">
+        <span id="userPillName">Гость</span>
+        <span id="userPillRole" class="role"></span>
+        <button id="headerLogoutBtn" class="btn btn-small btn-outline" type="button">Выйти</button>
+      </div>
     </div>
   </header>
 
   <main class="page-main">
-    <h1 class="page-title">Вход в систему</h1>
+    <h1 class="page-title">Вход</h1>
+    <p class="lead">После входа пользователь сохраняется, и можно ходить по страницам без “нового формата сайта”.</p>
 
     <section class="card">
-      <form>
-        <div class="form-row">
-          <label for="phone">Телефон</label>
-          <input id="phone" type="tel" placeholder="+375 (__) ___-__-__">
+      <form id="loginForm">
+        <div class="toolbar">
+          <div class="group">
+            <label for="loginPhone">Телефон</label>
+            <input id="loginPhone" type="tel" placeholder="+375291111111" required />
+          </div>
+          <div class="group">
+            <label for="loginPassword">Пароль</label>
+            <input id="loginPassword" type="password" required />
+          </div>
+          <div class="group">
+            <button class="btn btn-primary" type="submit">Войти</button>
+          </div>
         </div>
+        <div id="loginMsg" class="text-muted"></div>
 
-        <div class="form-row">
-          <label for="password">Пароль</label>
-          <input id="password" type="password">
+        <hr class="sep" />
+        <div class="notice">
+          <div class="badge">Тестовые аккаунты</div>
+          <p class="lead" style="margin:.4rem 0 0;">
+            Админ: <b>+375291111111</b> / <b>admin123</b><br/>
+            Клиент: <b>+375292222222</b> / <b>user123</b>
+          </p>
         </div>
-
-        <div class="form-row">
-          <button type="submit" class="btn btn-primary">Войти</button>
-        </div>
-
-        <p class="text-muted mt-1">
-          Форма авторизации (логика будет реализована позже).
-        </p>
       </form>
     </section>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-inner">
-      © 2025 АИС «Бронирование боулинга и бильярда»
-    </div>
-  </footer>
+  <footer class="page-footer"><div class="footer-inner">© 2025</div></footer>
 </div>
+
+<script src="script.js"></script>
 </body>
 </html>

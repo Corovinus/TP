@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Админ – АИС бронирования</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="page">
   <header class="page-header">
     <div class="header-inner">
-      <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+      <div class="brand">
+        <div class="logo">АИС «Бронирование боулинга и бильярда»</div>
+        <div class="sublogo">Лабораторные 5–7 • SPA + JS + LocalStorage</div>
+      </div>
       <nav class="main-nav">
         <a href="index.html">Главная</a>
         <a href="booking.html">Бронирование</a>
@@ -17,64 +20,78 @@
         <a href="admin.html">Админ</a>
         <a href="login.html">Вход</a>
       </nav>
+      <div id="userPill" class="user-pill">
+        <span id="userPillName">Гость</span>
+        <span id="userPillRole" class="role"></span>
+        <button id="headerLogoutBtn" class="btn btn-small btn-outline" type="button">Выйти</button>
+      </div>
     </div>
   </header>
 
   <main class="page-main">
-    <h1 class="page-title">Панель администратора</h1>
+    <h1 class="page-title">Администрирование</h1>
+    <p class="lead">Админ может редактировать пользователей и роли.</p>
 
-    <div class="grid-two-cols">
+    <section id="adminDenied" class="card hidden">
+      <div class="notice">
+        <div class="badge warn">Нет доступа</div>
+        <p class="lead" style="margin:.4rem 0 0;">
+          Эта страница только для админа. Войдите: <a href="login.html" style="text-decoration:underline;">Вход</a>.
+        </p>
+      </div>
+    </section>
+
+    <div id="adminApp" class="grid-2">
       <section class="card">
-        <h2>Поиск клиента</h2>
-        <form>
-          <div class="form-row">
-            <label for="admin-phone">Телефон</label>
-            <input id="admin-phone" type="tel" placeholder="+375 (__) ___-__-__">
-          </div>
-          <div class="form-row">
-            <button type="submit" class="btn btn-primary">Найти</button>
-          </div>
-        </form>
+        <h2>Пользователи</h2>
+        <div id="usersListBox"></div>
+        <button id="addUserBtn" class="btn btn-outline" type="button">Добавить пользователя</button>
       </section>
 
       <section class="card">
-        <h2>Список клиентов</h2>
-
-        <div class="toolbar">
-          <div class="toolbar-group">
-            <label>Сортировка</label>
-            <div>
-              <button type="button" class="btn btn-small">По имени</button>
-              <button type="button" class="btn btn-small">По VIP</button>
+        <h2 id="userEditorTitle">Редактор пользователя</h2>
+        <form id="userForm">
+          <input id="userId" type="hidden" />
+          <div class="toolbar">
+            <div class="group wide">
+              <label for="userName">Имя</label>
+              <input id="userName" type="text" required />
+            </div>
+            <div class="group wide">
+              <label for="userPhone">Телефон</label>
+              <input id="userPhone" type="tel" required />
             </div>
           </div>
-        </div>
 
-        <ul class="list">
-          <li class="list-item">
-            <div><strong>Иван Иванов</strong>, +375 29 000-00-00, VIP</div>
-            <div class="mt-1">
-              <button type="button" class="btn btn-small btn-outline">Снять VIP</button>
-              <button type="button" class="btn btn-small btn-danger">Удалить</button>
+          <div class="toolbar">
+            <div class="group">
+              <label for="userRole">Роль</label>
+              <select id="userRole" required>
+                <option value="user">user</option>
+                <option value="admin">admin</option>
+              </select>
             </div>
-          </li>
-          <li class="list-item">
-            <div><strong>Мария Петрова</strong>, +375 29 111-11-11</div>
-            <div class="mt-1">
-              <button type="button" class="btn btn-small btn-primary">Назначить VIP</button>
-              <button type="button" class="btn btn-small btn-danger">Удалить</button>
+            <div class="group wide">
+              <label for="userPassword">Пароль</label>
+              <input id="userPassword" type="password" required />
             </div>
-          </li>
-        </ul>
+          </div>
+
+          <div class="toolbar">
+            <div class="group"><button class="btn btn-primary" type="submit">Сохранить</button></div>
+            <div class="group"><button id="cancelUserEditBtn" class="btn btn-outline" type="button">Отмена</button></div>
+            <div class="group"><span id="userMsg" class="text-muted"></span></div>
+          </div>
+        </form>
+
+        <div class="hint">Телефон должен быть уникальным. Админ может менять роль и данные.</div>
       </section>
     </div>
   </main>
 
-  <footer class="page-footer">
-    <div class="footer-inner">
-      © 2025 АИС «Бронирование боулинга и бильярда»
-    </div>
-  </footer>
+  <footer class="page-footer"><div class="footer-inner">© 2025</div></footer>
 </div>
+
+<script src="script.js"></script>
 </body>
 </html>
